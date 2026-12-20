@@ -1,0 +1,5 @@
+# Name,   Type, SubType, Offset,   Size
+# 4 MB Flash: uygulama bölümü 3 MiB'a genişletildi (makale 3.4, Flash_max).
+nvs,      data, nvs,     0x9000,   0x6000
+phy_init, data, phy,     0xf000,   0x1000
+factory,  app,  factory, 0x10000,  0x300000

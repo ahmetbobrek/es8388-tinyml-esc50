@@ -1,0 +1,16 @@
+INFO,model,logmel_b32_h20_d2_w128
+INFO,model_bytes,64096
+INFO,cpu_mhz_config,240
+INFO,cpu_mhz_measured,239.98
+INFO,optimization,O2_perf
+INFO,internal_free,302107
+INFO,internal_largest,172032
+INFO,psram_largest,4128768
+CSV_HEADER,round,test,location,arena_bytes,runs,median,p95,min,max
+BENCH,1,invoke_us,psram,125548,50,1104780,1104785,1104779,1104785
+INFO,output_shape,1,50
+BENCH,1,invoke_us,internal,125544,50,94728,94728,94665,94728
+INFO,output_shape,1,50
+INFO,internal_free,301931
+INFO,internal_largest,172032
+INFO,psram_largest,4128768

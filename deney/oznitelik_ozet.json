@@ -1,0 +1,154 @@
+{
+  "kaynak_veri": "esc50_16k_float32.npy",
+  "klip": 2000,
+  "klip_basina_parca": 9,
+  "toplam_parca": 18000,
+  "dijital_sessiz_parca": 1361,
+  "parca_baslangic_ornek": [
+    0,
+    8000,
+    16000,
+    24000,
+    32000,
+    40000,
+    48000,
+    56000,
+    64000
+  ],
+  "normalizasyon": "yapilmadi (K-11: yalnizca turun egitim fold'larindan, egitim adiminda)",
+  "referans_fark_esigi": 1e-05,
+  "adaylar": {
+    "logmel_b32_h10": {
+      "sekil": [
+        2000,
+        9,
+        98,
+        32
+      ],
+      "min": -11.281813621520996,
+      "max": 10.178141593933105,
+      "ortalama": -3.475846290588379,
+      "std": 4.8825860023498535,
+      "sessiz_parca_taban_ln_eps": -11.281813621520996,
+      "sessiz_parca_tam_taban_orani": 0.9999625125582929,
+      "sessiz_parca_en_buyuk_sapma": 0.000316619873046875,
+      "referans_en_buyuk_fark": 4.768094186147209e-07,
+      "sha256": "209ce10b6a59f78405c0d3d2156a57d49ec19ffb039ec00cc0d81c15ac6b4daf",
+      "bayt": 225792128
+    },
+    "logmel_b32_h20": {
+      "sekil": [
+        2000,
+        9,
+        49,
+        32
+      ],
+      "min": -11.281813621520996,
+      "max": 10.173429489135742,
+      "ortalama": -3.4742817878723145,
+      "std": 4.882082939147949,
+      "sessiz_parca_taban_ln_eps": -11.281813621520996,
+      "sessiz_parca_tam_taban_orani": 0.9999400200932688,
+      "sessiz_parca_en_buyuk_sapma": 0.000316619873046875,
+      "referans_en_buyuk_fark": 4.768094186147209e-07,
+      "sha256": "d7f12f5f9edbc383fb957e781e0dcdb40e42e24e01815527ba927b62df545836",
+      "bayt": 112896128
+    },
+    "logmel_b40_h10": {
+      "sekil": [
+        2000,
+        9,
+        98,
+        40
+      ],
+      "min": -11.512925148010254,
+      "max": 10.00110149383545,
+      "ortalama": -3.756488084793091,
+      "std": 4.873713970184326,
+      "sessiz_parca_taban_ln_eps": -11.512925148010254,
+      "sessiz_parca_tam_taban_orani": 0.99996288743271,
+      "sessiz_parca_en_buyuk_sapma": 0.000324249267578125,
+      "referans_en_buyuk_fark": 4.768210626338032e-07,
+      "sha256": "1ec53cc258a083922c607c5f111fed426b90cdd58029abab0f269cafba148342",
+      "bayt": 282240128
+    },
+    "logmel_b40_h20": {
+      "sekil": [
+        2000,
+        9,
+        49,
+        40
+      ],
+      "min": -11.512925148010254,
+      "max": 10.00110149383545,
+      "ortalama": -3.7549147605895996,
+      "std": 4.873244285583496,
+      "sessiz_parca_taban_ln_eps": -11.512925148010254,
+      "sessiz_parca_tam_taban_orani": 0.9999403949676858,
+      "sessiz_parca_en_buyuk_sapma": 0.000324249267578125,
+      "referans_en_buyuk_fark": 4.7679258408095393e-07,
+      "sha256": "18a77f37b45cfa171da458693f12df5c7a09795c39a38dbafd14d989c10e4efb",
+      "bayt": 141120128
+    },
+    "mfcc_b32_h10": {
+      "sekil": [
+        2000,
+        9,
+        98,
+        13
+      ],
+      "min": -63.819576263427734,
+      "max": 37.029693603515625,
+      "ortalama": -1.0999538898468018,
+      "std": 9.296259880065918,
+      "referans_en_buyuk_fark": 1.9049918762448215e-06,
+      "sha256": "d1c139ed870168d1c8198b1e6297701b11d4df26216654f08e42613958151fa1",
+      "bayt": 91728128
+    },
+    "mfcc_b32_h20": {
+      "sekil": [
+        2000,
+        9,
+        49,
+        13
+      ],
+      "min": -63.819576263427734,
+      "max": 36.974266052246094,
+      "ortalama": -1.0990431308746338,
+      "std": 9.294265747070312,
+      "referans_en_buyuk_fark": 1.9049918762448215e-06,
+      "sha256": "2065ae8598303bd6fba35c525dc11432d5cc5849946e4418dd568a8f48e30a41",
+      "bayt": 45864128
+    },
+    "mfcc_b40_h10": {
+      "sekil": [
+        2000,
+        9,
+        98,
+        13
+      ],
+      "min": -72.81413269042969,
+      "max": 39.81015396118164,
+      "ortalama": -1.3798824548721313,
+      "std": 10.642226219177246,
+      "referans_en_buyuk_fark": 3.7902309060200423e-06,
+      "sha256": "581ae7836e14e1e01ffda6258dfeb6589695000a0176245f5c8cdb0e1d163a01",
+      "bayt": 91728128
+    },
+    "mfcc_b40_h20": {
+      "sekil": [
+        2000,
+        9,
+        49,
+        13
+      ],
+      "min": -72.81413269042969,
+      "max": 39.782020568847656,
+      "ortalama": -1.3788201808929443,
+      "std": 10.639985084533691,
+      "referans_en_buyuk_fark": 3.5081141476211997e-06,
+      "sha256": "e3e782bea2e1df36bbc07541c41bd5d75aac8ea8d394e63b1674520d8b2e8264",
+      "bayt": 45864128
+    }
+  }
+}

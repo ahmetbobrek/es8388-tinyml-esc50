@@ -1,0 +1,248 @@
+{
+ "logmel_b32_h20_d4_w128": {
+  "aday": "logmel_b32_h20_d4_w128",
+  "giris_sekli": [
+   49,
+   32
+  ],
+  "ozet": {
+   "rastgele": {
+    "dosya": 113808,
+    "tensor": 33,
+    "op": 12,
+    "agirlik_tampon": 82312,
+    "tampon_toplam": 78328,
+    "tampon_sayisi": 36,
+    "nicemleme_param": 28404,
+    "minmax_sayisi": 0,
+    "sekil_imzasi_eleman": 46,
+    "tensor_adi": 2455,
+    "meta": 112,
+    "meta_adlari": [
+     "min_runtime_version",
+     "CONVERSION_METADATA"
+    ],
+    "imza": 1,
+    "diger": 4621
+   },
+   "egitilmis": {
+    "dosya": 121392,
+    "tensor": 34,
+    "op": 12,
+    "agirlik_tampon": 82512,
+    "tampon_toplam": 82624,
+    "tampon_sayisi": 37,
+    "nicemleme_param": 29004,
+    "minmax_sayisi": 0,
+    "sekil_imzasi_eleman": 46,
+    "tensor_adi": 4945,
+    "meta": 112,
+    "meta_adlari": [
+     "min_runtime_version",
+     "CONVERSION_METADATA"
+    ],
+    "imza": 1,
+    "diger": 4819
+   }
+  },
+  "op_dizisi_ayni": true,
+  "yalniz_egitilmis_tensor": [
+   [
+    [
+     50
+    ],
+    2
+   ]
+  ],
+  "yalniz_rastgele_tensor": [],
+  "boyutu_farkli": [
+   {
+    "sekil_tip": [
+     [
+      50
+     ],
+     2
+    ],
+    "rastgele": [],
+    "egitilmis": [
+     800
+    ]
+   }
+  ],
+  "yalniz_egitilmis_ad": [
+   "dscnn_d4_w128/batch_normalization/batchnorm/mul;dscnn_d4_w128/conv2d/convolution",
+   "dscnn_d4_w128/batch_normalization_1/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d/depthwise",
+   "dscnn_d4_w128/batch_normalization_2/batchnorm/mul;dscnn_d4_w128/conv2d_1/convolution",
+   "dscnn_d4_w128/batch_normalization_3/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_1/depthwise",
+   "dscnn_d4_w128/batch_normalization_4/batchnorm/mul;dscnn_d4_w128/conv2d_2/convolution",
+   "dscnn_d4_w128/batch_normalization_5/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_2/depthwise",
+   "dscnn_d4_w128/batch_normalization_6/batchnorm/mul;dscnn_d4_w128/conv2d_3/convolution",
+   "dscnn_d4_w128/batch_normalization_7/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_3/depthwise",
+   "dscnn_d4_w128/batch_normalization_8/batchnorm/mul;dscnn_d4_w128/conv2d_4/convolution",
+   "dscnn_d4_w128/dense/BiasAdd/ReadVariableOp",
+   "dscnn_d4_w128/dense/MatMul",
+   "dscnn_d4_w128/dense/MatMul;dscnn_d4_w128/dense/BiasAdd",
+   "dscnn_d4_w128/re_lu/Relu;dscnn_d4_w128/batch_normalization/batchnorm/add_1;dscnn_d4_w128/batch_normalization/batchnorm/mul;dscnn_d4_w128/conv2d/convolution;dscnn_d4_w128/batch_normalization/batchnorm/sub",
+   "dscnn_d4_w128/re_lu/Relu;dscnn_d4_w128/batch_normalization/batchnorm/add_1;dscnn_d4_w128/batch_normalization/batchnorm/mul;dscnn_d4_w128/conv2d/convolution;dscnn_d4_w128/batch_normalization/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_1/Relu;dscnn_d4_w128/batch_normalization_1/batchnorm/add_1;dscnn_d4_w128/batch_normalization_1/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d/depthwise;dscnn_d4_w128/batch_normalization_1/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_1/Relu;dscnn_d4_w128/batch_normalization_1/batchnorm/add_1;dscnn_d4_w128/batch_normalization_1/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d/depthwise;dscnn_d4_w128/batch_normalization_1/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_2/Relu;dscnn_d4_w128/batch_normalization_2/batchnorm/add_1;dscnn_d4_w128/batch_normalization_2/batchnorm/mul;dscnn_d4_w128/conv2d_1/convolution;dscnn_d4_w128/batch_normalization_2/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_2/Relu;dscnn_d4_w128/batch_normalization_2/batchnorm/add_1;dscnn_d4_w128/batch_normalization_2/batchnorm/mul;dscnn_d4_w128/conv2d_1/convolution;dscnn_d4_w128/batch_normalization_2/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_3/Relu;dscnn_d4_w128/batch_normalization_3/batchnorm/add_1;dscnn_d4_w128/batch_normalization_3/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_1/depthwise;dscnn_d4_w128/batch_normalization_3/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_3/Relu;dscnn_d4_w128/batch_normalization_3/batchnorm/add_1;dscnn_d4_w128/batch_normalization_3/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_1/depthwise;dscnn_d4_w128/batch_normalization_3/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_4/Relu;dscnn_d4_w128/batch_normalization_4/batchnorm/add_1;dscnn_d4_w128/batch_normalization_4/batchnorm/mul;dscnn_d4_w128/conv2d_2/convolution;dscnn_d4_w128/batch_normalization_4/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_4/Relu;dscnn_d4_w128/batch_normalization_4/batchnorm/add_1;dscnn_d4_w128/batch_normalization_4/batchnorm/mul;dscnn_d4_w128/conv2d_2/convolution;dscnn_d4_w128/batch_normalization_4/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_5/Relu;dscnn_d4_w128/batch_normalization_5/batchnorm/add_1;dscnn_d4_w128/batch_normalization_5/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_2/depthwise;dscnn_d4_w128/batch_normalization_5/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_5/Relu;dscnn_d4_w128/batch_normalization_5/batchnorm/add_1;dscnn_d4_w128/batch_normalization_5/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_2/depthwise;dscnn_d4_w128/batch_normalization_5/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_6/Relu;dscnn_d4_w128/batch_normalization_6/batchnorm/add_1;dscnn_d4_w128/batch_normalization_6/batchnorm/mul;dscnn_d4_w128/conv2d_3/convolution;dscnn_d4_w128/batch_normalization_6/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_6/Relu;dscnn_d4_w128/batch_normalization_6/batchnorm/add_1;dscnn_d4_w128/batch_normalization_6/batchnorm/mul;dscnn_d4_w128/conv2d_3/convolution;dscnn_d4_w128/batch_normalization_6/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_7/Relu;dscnn_d4_w128/batch_normalization_7/batchnorm/add_1;dscnn_d4_w128/batch_normalization_7/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_3/depthwise;dscnn_d4_w128/batch_normalization_7/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_7/Relu;dscnn_d4_w128/batch_normalization_7/batchnorm/add_1;dscnn_d4_w128/batch_normalization_7/batchnorm/mul;dscnn_d4_w128/depthwise_conv2d_3/depthwise;dscnn_d4_w128/batch_normalization_7/batchnorm/sub1",
+   "dscnn_d4_w128/re_lu_8/Relu;dscnn_d4_w128/batch_normalization_8/batchnorm/add_1;dscnn_d4_w128/batch_normalization_8/batchnorm/mul;dscnn_d4_w128/conv2d_4/convolution;dscnn_d4_w128/batch_normalization_8/batchnorm/sub",
+   "dscnn_d4_w128/re_lu_8/Relu;dscnn_d4_w128/batch_normalization_8/batchnorm/add_1;dscnn_d4_w128/batch_normalization_8/batchnorm/mul;dscnn_d4_w128/conv2d_4/convolution;dscnn_d4_w128/batch_normalization_8/batchnorm/sub1"
+  ],
+  "yalniz_rastgele_ad": [
+   "arith.constant",
+   "arith.constant1",
+   "arith.constant2",
+   "arith.constant3",
+   "arith.constant4",
+   "arith.constant5",
+   "arith.constant6",
+   "arith.constant7",
+   "arith.constant8",
+   "dscnn_d4_w128/dense/MatMul1",
+   "dscnn_d4_w128/dense/MatMul2",
+   "dscnn_d4_w128/re_lu/Relu;dscnn_d4_w128/batch_normalization/batchnorm/mul_1;dscnn_d4_w128/conv2d/convolution;",
+   "dscnn_d4_w128/re_lu/Relu;dscnn_d4_w128/batch_normalization/batchnorm/mul_1;dscnn_d4_w128/conv2d/convolution;1",
+   "dscnn_d4_w128/re_lu_1/Relu;dscnn_d4_w128/batch_normalization_1/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d/depthwise;",
+   "dscnn_d4_w128/re_lu_1/Relu;dscnn_d4_w128/batch_normalization_1/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d/depthwise;1",
+   "dscnn_d4_w128/re_lu_2/Relu;dscnn_d4_w128/batch_normalization_2/batchnorm/mul_1;dscnn_d4_w128/conv2d_1/convolution;",
+   "dscnn_d4_w128/re_lu_2/Relu;dscnn_d4_w128/batch_normalization_2/batchnorm/mul_1;dscnn_d4_w128/conv2d_1/convolution;1",
+   "dscnn_d4_w128/re_lu_3/Relu;dscnn_d4_w128/batch_normalization_3/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_1/depthwise;",
+   "dscnn_d4_w128/re_lu_3/Relu;dscnn_d4_w128/batch_normalization_3/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_1/depthwise;1",
+   "dscnn_d4_w128/re_lu_4/Relu;dscnn_d4_w128/batch_normalization_4/batchnorm/mul_1;dscnn_d4_w128/conv2d_2/convolution;",
+   "dscnn_d4_w128/re_lu_4/Relu;dscnn_d4_w128/batch_normalization_4/batchnorm/mul_1;dscnn_d4_w128/conv2d_2/convolution;1",
+   "dscnn_d4_w128/re_lu_5/Relu;dscnn_d4_w128/batch_normalization_5/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_2/depthwise;",
+   "dscnn_d4_w128/re_lu_5/Relu;dscnn_d4_w128/batch_normalization_5/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_2/depthwise;1",
+   "dscnn_d4_w128/re_lu_6/Relu;dscnn_d4_w128/batch_normalization_6/batchnorm/mul_1;dscnn_d4_w128/conv2d_3/convolution;",
+   "dscnn_d4_w128/re_lu_6/Relu;dscnn_d4_w128/batch_normalization_6/batchnorm/mul_1;dscnn_d4_w128/conv2d_3/convolution;1",
+   "dscnn_d4_w128/re_lu_7/Relu;dscnn_d4_w128/batch_normalization_7/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_3/depthwise;",
+   "dscnn_d4_w128/re_lu_7/Relu;dscnn_d4_w128/batch_normalization_7/batchnorm/mul_1;dscnn_d4_w128/depthwise_conv2d_3/depthwise;1",
+   "dscnn_d4_w128/re_lu_8/Relu;dscnn_d4_w128/batch_normalization_8/batchnorm/mul_1;dscnn_d4_w128/conv2d_4/convolution;",
+   "dscnn_d4_w128/re_lu_8/Relu;dscnn_d4_w128/batch_normalization_8/batchnorm/mul_1;dscnn_d4_w128/conv2d_4/convolution;1"
+  ],
+  "egitilmis_dosya": "deney\\ptq_v2\\son\\son_logmel_b32_h20_d4_w128_t0.int8.tflite"
+ },
+ "logmel_b32_h20_d2_w128": {
+  "aday": "logmel_b32_h20_d2_w128",
+  "giris_sekli": [
+   49,
+   32
+  ],
+  "ozet": {
+   "rastgele": {
+    "dosya": 63984,
+    "tensor": 21,
+    "op": 8,
+    "agirlik_tampon": 45192,
+    "tampon_toplam": 43256,
+    "tampon_sayisi": 24,
+    "nicemleme_param": 16068,
+    "minmax_sayisi": 0,
+    "sekil_imzasi_eleman": 30,
+    "tensor_adi": 1447,
+    "meta": 112,
+    "meta_adlari": [
+     "min_runtime_version",
+     "CONVERSION_METADATA"
+    ],
+    "imza": 1,
+    "diger": 3213
+   },
+   "egitilmis": {
+    "dosya": 68384,
+    "tensor": 22,
+    "op": 8,
+    "agirlik_tampon": 45392,
+    "tampon_toplam": 45504,
+    "tampon_sayisi": 25,
+    "nicemleme_param": 16668,
+    "minmax_sayisi": 0,
+    "sekil_imzasi_eleman": 30,
+    "tensor_adi": 2853,
+    "meta": 112,
+    "meta_adlari": [
+     "min_runtime_version",
+     "CONVERSION_METADATA"
+    ],
+    "imza": 1,
+    "diger": 3359
+   }
+  },
+  "op_dizisi_ayni": true,
+  "yalniz_egitilmis_tensor": [
+   [
+    [
+     50
+    ],
+    2
+   ]
+  ],
+  "yalniz_rastgele_tensor": [],
+  "boyutu_farkli": [
+   {
+    "sekil_tip": [
+     [
+      50
+     ],
+     2
+    ],
+    "rastgele": [],
+    "egitilmis": [
+     800
+    ]
+   }
+  ],
+  "yalniz_egitilmis_ad": [
+   "dscnn_d2_w128/batch_normalization/batchnorm/mul;dscnn_d2_w128/conv2d/convolution",
+   "dscnn_d2_w128/batch_normalization_1/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d/depthwise",
+   "dscnn_d2_w128/batch_normalization_2/batchnorm/mul;dscnn_d2_w128/conv2d_1/convolution",
+   "dscnn_d2_w128/batch_normalization_3/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d_1/depthwise",
+   "dscnn_d2_w128/batch_normalization_4/batchnorm/mul;dscnn_d2_w128/conv2d_2/convolution",
+   "dscnn_d2_w128/dense/BiasAdd/ReadVariableOp",
+   "dscnn_d2_w128/dense/MatMul",
+   "dscnn_d2_w128/dense/MatMul;dscnn_d2_w128/dense/BiasAdd",
+   "dscnn_d2_w128/re_lu/Relu;dscnn_d2_w128/batch_normalization/batchnorm/add_1;dscnn_d2_w128/batch_normalization/batchnorm/mul;dscnn_d2_w128/conv2d/convolution;dscnn_d2_w128/batch_normalization/batchnorm/sub",
+   "dscnn_d2_w128/re_lu/Relu;dscnn_d2_w128/batch_normalization/batchnorm/add_1;dscnn_d2_w128/batch_normalization/batchnorm/mul;dscnn_d2_w128/conv2d/convolution;dscnn_d2_w128/batch_normalization/batchnorm/sub1",
+   "dscnn_d2_w128/re_lu_1/Relu;dscnn_d2_w128/batch_normalization_1/batchnorm/add_1;dscnn_d2_w128/batch_normalization_1/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d/depthwise;dscnn_d2_w128/batch_normalization_1/batchnorm/sub",
+   "dscnn_d2_w128/re_lu_1/Relu;dscnn_d2_w128/batch_normalization_1/batchnorm/add_1;dscnn_d2_w128/batch_normalization_1/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d/depthwise;dscnn_d2_w128/batch_normalization_1/batchnorm/sub1",
+   "dscnn_d2_w128/re_lu_2/Relu;dscnn_d2_w128/batch_normalization_2/batchnorm/add_1;dscnn_d2_w128/batch_normalization_2/batchnorm/mul;dscnn_d2_w128/conv2d_1/convolution;dscnn_d2_w128/batch_normalization_2/batchnorm/sub",
+   "dscnn_d2_w128/re_lu_2/Relu;dscnn_d2_w128/batch_normalization_2/batchnorm/add_1;dscnn_d2_w128/batch_normalization_2/batchnorm/mul;dscnn_d2_w128/conv2d_1/convolution;dscnn_d2_w128/batch_normalization_2/batchnorm/sub1",
+   "dscnn_d2_w128/re_lu_3/Relu;dscnn_d2_w128/batch_normalization_3/batchnorm/add_1;dscnn_d2_w128/batch_normalization_3/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d_1/depthwise;dscnn_d2_w128/batch_normalization_3/batchnorm/sub",
+   "dscnn_d2_w128/re_lu_3/Relu;dscnn_d2_w128/batch_normalization_3/batchnorm/add_1;dscnn_d2_w128/batch_normalization_3/batchnorm/mul;dscnn_d2_w128/depthwise_conv2d_1/depthwise;dscnn_d2_w128/batch_normalization_3/batchnorm/sub1",
+   "dscnn_d2_w128/re_lu_4/Relu;dscnn_d2_w128/batch_normalization_4/batchnorm/add_1;dscnn_d2_w128/batch_normalization_4/batchnorm/mul;dscnn_d2_w128/conv2d_2/convolution;dscnn_d2_w128/batch_normalization_4/batchnorm/sub",
+   "dscnn_d2_w128/re_lu_4/Relu;dscnn_d2_w128/batch_normalization_4/batchnorm/add_1;dscnn_d2_w128/batch_normalization_4/batchnorm/mul;dscnn_d2_w128/conv2d_2/convolution;dscnn_d2_w128/batch_normalization_4/batchnorm/sub1"
+  ],
+  "yalniz_rastgele_ad": [
+   "arith.constant",
+   "arith.constant1",
+   "arith.constant2",
+   "arith.constant3",
+   "arith.constant4",
+   "dscnn_d2_w128/dense/MatMul1",
+   "dscnn_d2_w128/dense/MatMul2",
+   "dscnn_d2_w128/re_lu/Relu;dscnn_d2_w128/batch_normalization/batchnorm/mul_1;dscnn_d2_w128/conv2d/convolution;",
+   "dscnn_d2_w128/re_lu/Relu;dscnn_d2_w128/batch_normalization/batchnorm/mul_1;dscnn_d2_w128/conv2d/convolution;1",
+   "dscnn_d2_w128/re_lu_1/Relu;dscnn_d2_w128/batch_normalization_1/batchnorm/mul_1;dscnn_d2_w128/depthwise_conv2d/depthwise;",
+   "dscnn_d2_w128/re_lu_1/Relu;dscnn_d2_w128/batch_normalization_1/batchnorm/mul_1;dscnn_d2_w128/depthwise_conv2d/depthwise;1",
+   "dscnn_d2_w128/re_lu_2/Relu;dscnn_d2_w128/batch_normalization_2/batchnorm/mul_1;dscnn_d2_w128/conv2d_1/convolution;",
+   "dscnn_d2_w128/re_lu_2/Relu;dscnn_d2_w128/batch_normalization_2/batchnorm/mul_1;dscnn_d2_w128/conv2d_1/convolution;1",
+   "dscnn_d2_w128/re_lu_3/Relu;dscnn_d2_w128/batch_normalization_3/batchnorm/mul_1;dscnn_d2_w128/depthwise_conv2d_1/depthwise;",
+   "dscnn_d2_w128/re_lu_3/Relu;dscnn_d2_w128/batch_normalization_3/batchnorm/mul_1;dscnn_d2_w128/depthwise_conv2d_1/depthwise;1",
+   "dscnn_d2_w128/re_lu_4/Relu;dscnn_d2_w128/batch_normalization_4/batchnorm/mul_1;dscnn_d2_w128/conv2d_2/convolution;",
+   "dscnn_d2_w128/re_lu_4/Relu;dscnn_d2_w128/batch_normalization_4/batchnorm/mul_1;dscnn_d2_w128/conv2d_2/convolution;1"
+  ],
+  "egitilmis_dosya": "deney\\ptq_v2\\dis2_logmel_b32_h20_d2_w128_t0.int8.tflite"
+ }
+}

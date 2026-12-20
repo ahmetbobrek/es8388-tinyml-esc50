@@ -1,0 +1,2 @@
+aday,oznitelik,bant,kaydirma_ms,derinlik,genislik,giris_sekli,dagitim_parametre,keras_parametre,tflite_bayt,uygulama_bayt,arena_bayt,psram_tekrar,psram_ortanca_us,psram_p95_us,psram_max_us,dahili_arena_bayt,dahili_tekrar,dahili_ortanca_us,dahili_p95_us,dahili_max_us,kural_yeri,invoke_ortanca_ms,uyari_sayisi,hata,cpu_mhz_olculen,tensorflow,tarih
+logmel_b40_h20_d3_w32,logmel,40,20,3,32,49x40,6098,6770,18000,296752,52332,50,216585,216588,216590,52328,50,19894,19895,19895,dahili,19.894,0,,239.97,2.22.0,2026-12-10T17:50:41

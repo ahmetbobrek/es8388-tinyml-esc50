@@ -1,0 +1,156 @@
+{
+  "tarih": "2026-12-08",
+  "kaynak": {
+    "depo": "https://github.com/karolpiczak/ESC-50",
+    "commit": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+    "zip_dosyasi": "ESC-50-33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6.zip",
+    "zip_sha256": "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f"
+  },
+  "yazilim": {
+    "python": "3.14.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "yeniden_ornekleme": {
+    "yontem": "scipy.signal.resample_poly (çok fazlı, varsayılan Kaiser pencereli FIR)",
+    "kaynak_hz": 44100,
+    "hedef_hz": 16000,
+    "yukari": 160,
+    "asagi": 441,
+    "saklama": "float32, int16 ölçeğinde, kırpma yok",
+    "cikti": "esc50_16k_float32.npy",
+    "sekil": [
+      2000,
+      80000
+    ],
+    "kaynakta_tam_olcege_ulasan_klip": 547,
+    "int16_sinirini_asan_klip": 519,
+    "tasma_db_medyan": 0.33,
+    "tasma_db_en_buyuk": 3.82
+  },
+  "dogrulama": {
+    "hatalar": [],
+    "gecti": true,
+    "klip": 2000,
+    "fold_basina": {
+      "1": 400,
+      "2": 400,
+      "3": 400,
+      "4": 400,
+      "5": 400
+    },
+    "sinif_sayisi": 50,
+    "sinif_basina_klip": [
+      40
+    ],
+    "fold_sinif_basina_klip": [
+      8
+    ]
+  },
+  "kaynak_kayitlar": {
+    "toplam": 1524,
+    "birden_fazla_folda": 4,
+    "bu_kayitlardaki_klip": 9,
+    "ayrinti": {
+      "131943": {
+        "foldlar": [
+          2,
+          3
+        ],
+        "siniflar": [
+          "clock_alarm",
+          "clock_tick"
+        ]
+      },
+      "134049": {
+        "foldlar": [
+          2,
+          3
+        ],
+        "siniflar": [
+          "hen",
+          "rooster"
+        ]
+      },
+      "209698": {
+        "foldlar": [
+          4,
+          5
+        ],
+        "siniflar": [
+          "clock_alarm",
+          "clock_tick"
+        ]
+      },
+      "234879": {
+        "foldlar": [
+          4,
+          5
+        ],
+        "siniflar": [
+          "hen",
+          "rooster"
+        ]
+      }
+    }
+  },
+  "dijital_sessizlik": {
+    "tamamen_sifir_ornek_orani_ortalama": 0.106,
+    "en_az_yarisi_sifir_olan_klip": 216
+  },
+  "parcalar": {
+    "pencere_s": 1.0,
+    "kaydirma_s": 0.5,
+    "klip_basina": 9,
+    "toplam": 18000,
+    "dijital_sessiz": 1361,
+    "rms_dbfs_yuzdelik": {
+      "1": -330.3,
+      "5": -330.3,
+      "10": -61.0,
+      "25": -38.2,
+      "50": -26.2
+    },
+    "esik_altinda": {
+      "-40": 3989,
+      "-50": 2360,
+      "-60": 1838,
+      "-70": 1618,
+      "-80": 1479
+    },
+    "esik_altinda_en_cok_sinif_-60": [
+      [
+        "glass_breaking",
+        198
+      ],
+      [
+        "sneezing",
+        190
+      ],
+      [
+        "door_wood_knock",
+        139
+      ],
+      [
+        "coughing",
+        138
+      ],
+      [
+        "rooster",
+        133
+      ],
+      [
+        "can_opening",
+        123
+      ],
+      [
+        "water_drops",
+        79
+      ],
+      [
+        "car_horn",
+        79
+      ]
+    ]
+  }
+}

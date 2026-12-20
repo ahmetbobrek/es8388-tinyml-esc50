@@ -1,0 +1,7 @@
+-r requirements.txt
+tensorflow==2.22.0
+# QAT (egitim/qat.py): tfmot Keras 3 ile calismaz, Keras 2 (tf_keras) ister.
+# setuptools: Python 3.12+ icin distutils (tfmot icinde kullaniliyor).
+tf_keras==2.22.0
+tensorflow-model-optimization==0.8.1
+setuptools

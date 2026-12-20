@@ -1,0 +1,315 @@
+# Makale 1 — ses hattının tek ayar dosyası.
+#
+# Amaç: bilgisayardaki veri/öznitelik/eğitim kodları ve kart firmware'i aynı
+# değerleri buradan alır. Yeni bir deneme için yalnızca bu dosya değiştirilir.
+#   Python : egitim/ayarlar.py bu dosyayı okur, türetilen değerleri hesaplar.
+#   Kart   : python egitim/ayarlar.py --c-header <yol>  ile C başlığı üretilir.
+#
+# Her ayarın yanında DURUM (karar verildi / AÇIK) ve gerekçe yazılıdır.
+# AÇIK işaretli değerler geçicidir; ölçüm/eğitimden önce kesinleştirilmelidir.
+# Bütçe (Aşama 4) belirlendikten sonra bu dosyada değişiklik yapılırsa
+# deney kaydına tarih ve gerekçe ile not düşülmelidir.
+
+# Henüz kesinleşmemiş kararlar. Liste boşalmadan ölçüme başlanmaz.
+acik_kararlar = []
+
+[veri]
+# Kaynak: resmi ESC-50 deposu, sabit commit. egitim/veri_kur.py bu değerlerle
+# veriyi indirir; içerik deney/esc50_manifest.csv'deki SHA-256'larla doğrulanır.
+# GitHub zip arşivleri istek anında üretildiğinden zip özeti değişebilir; bu
+# durumda yalnızca uyarı verilir, asıl ölçüt dosya içerikleridir.
+kaynak_depo = "https://github.com/karolpiczak/ESC-50"
+kaynak_commit = "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"
+kaynak_zip_sha256 = "661183a6f53ef04f12c9bd618fed0ddc1713280d6c94a5a5431e844ba6f6a21f"
+meta_csv_sha256 = "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246"
+# ESC-50'nin dağıtım biçimi; doğrulama betiği bu değerleri kontrol eder.
+orijinal_ornekleme_hz = 44100
+klip_suresi_s = 5.0
+klip_sayisi = 2000
+sinif_sayisi = 50
+fold_sayisi = 5
+
+[pencere]
+# DURUM: karar verildi (2026-12-08, K-2).
+# 1 s: 0,5 s pencerede uzun desenli sesler (yağmur, motor) tam görünmez ve
+#      sessiz parça oranı artar; 2 s ve üstü girişi ve ilk katman RAM'ini
+#      büyütür, 5 s'lik tampon (160.000 B) ölçülen en büyük dahili RAM
+#      bloğunu (163.840 B) neredeyse tek başına doldurur.
+uzunluk_s = 1.0
+# Eğitimde parçalar arası kaydırma. 0,5 s → 5 s klipten 9 parça; örtüşme
+# zaman kaydırmalı veri artırmaya benzer etki yapar.
+egitim_kaydirma_s = 0.5
+# Kartta karar aralığı. Gecikme sınırını belirler: öznitelik + çıkarım bu
+# süreden kısa olmalıdır (0,5 s → Gecikme_max = 500 ms).
+kart_karar_araligi_s = 0.5
+# Test fold'unda klip sonucu: parçaların sınıf olasılıklarının ortalaması.
+klip_birlestirme = "ortalama"
+
+[ses]
+# DURUM: karar verildi. Kartın ses yolu 16 kHz'te ölçüldü (firmware/README.md).
+# 8 kHz üstü (Nyquist sınırı) bilgi eğitim verisinden de atılır.
+ornekleme_hz = 16000
+# int16 → −1…+1 ölçekleme böleni. İki tarafta aynı olmalıdır.
+olcek_boleni = 32768
+
+[oznitelik]
+# DURUM: karar verildi. 25 ms çerçeve konuşma/ses tanımada yaygın değerdir.
+cerceve_ornek = 400
+# 400 örnek + 112 sıfır = 512. 16 kHz'te kutu aralığı 31,25 Hz.
+fft_boyutu = 512
+pencere_fonksiyonu = "hann"
+# DURUM: karar verildi (K-11). HTK: 32–40 bantta boş bant oluşmaz, 500 Hz altı
+# daha ince bölünür, tek formülle tanımlanır. Filtre matrisi Python'da
+# üretilip karta aynen aktarılır.
+mel_formulu = "htk"
+mel_normalizasyon = "tepe1"
+# DURUM: karar verildi (2026-12-08). Kartın sessiz oda kaydında 50 Hz tepesi
+# komşularından 9,3 dB yüksek ama 20 Hz'te başlayan en alt bandın gücünün
+# yalnızca %3'ü (deney/sessiz_oda_analiz.json). 20 Hz DC'yi dışarıda bırakır.
+fmin_hz = 20.0
+# Nyquist = ornekleme_hz / 2. Bunun üstüne çıkılamaz.
+fmax_hz = 8000.0
+# Log türü bant başına normalizasyonda sadeleştiği için sonucu etkilemez.
+log_turu = "ln"
+# DURUM: karar verildi (2026-12-08). log(0)'ı önler ve dijital sessizliğin
+# resimdeki değerini belirler. Değer = kartın sessiz oda (L+R)/2 kaydının Mel
+# bant gücünün ortancası (egitim/sessiz_oda_analiz.py, 24 dB, fmin 20 Hz).
+# Böylece ESC-50'deki dijital sessizlik kartın gerçek gürültü tabanına eşlenir.
+# fmin, fft veya ölçek değişirse yeniden hesaplanmalıdır.
+log_epsilon = { b32 = 1.26e-5, b40 = 1.0e-5 }
+mfcc_katsayi = 13
+# DURUM: karar verildi (K-11). Her Mel bandı için ayrı ortalama/sapma; yalnızca
+# ilgili turun eğitim fold'larından hesaplanır.
+normalizasyon = "bant_basina"
+
+[izgara]
+# Aday uzayındaki öznitelik seçenekleri. Her kombinasyon ayrı adaydır.
+oznitelik_turu = ["logmel", "mfcc"]
+mel_bant = [32, 40]
+cerceve_kaydirma_ms = [10, 20]
+# DURUM: karar verildi (2026-12-10, seçenek A). Model boyutu ızgarası, ön
+# elemenin etkisini (AS2) gözlemleyebilmek amacıyla 500 ms gecikme sınırını
+# aşması beklenen büyük boyutları da kapsar (2026-12-08 kararı).
+# Model ailesi egitim/modeller.py: Conv 3x3 (stride 2) + `derinlik` adet
+# [Depthwise 3x3 + Pointwise 1x1] bloğu, hepsi `genislik` kanal.
+# Aday sayısı = len(derinlik) x len(genislik) x 8 öznitelik = 3 x 4 x 8 = 96.
+# Gerekçe: maliyet. A seçeneği ~1,5 saatte ölçülür (B: 144 aday, ~2,5 saat).
+# Sınırlılık: genişlik 48 ve 96 gibi ara değerler denenmez; ızgara iki katlı
+# genişlik adımlarıdır, ara değerlerdeki en iyi model bulunamayabilir. Makalede
+# sınırlılık olarak yazılacak. Izgara ölçümden ÖNCE sabittir, sonuçlara bakılarak
+# değiştirilmez.
+model_derinlik = [2, 4, 6]
+model_genislik = [16, 32, 64, 128]
+
+[butce]
+# DURUM: karar verildi (2026-12-08). Ölçüm ve eğitimden ÖNCE sabitlendi;
+# sonuçlara bakılarak değiştirilmez.
+# Gecikme: kart_karar_araligi_s = 0,5 s'den.
+gecikme_max_ms = 500
+# RAM (K-1, güncellendi 2026-12-08): arena önce dahili RAM'e konur; ölçülen
+# arena + 1 KiB pay arena_dahili_esik_bayt'ı aşarsa PSRAM'e konur. Eşik: ses
+# yolu etkinken en büyük dahili blok 163 840 B'den öznitelik/sürücü tamponları
+# ve güvenlik payı düşülerek. Üst sınır PSRAM: en büyük blok 4 128 768 B'den
+# ses/öznitelik tamponları için ~64 KiB düşülüp %10 pay bırakıldı.
+arena_dahili_esik_bayt = 140000
+ram_max_bayt = 3600000
+# Flash: 4 MB Flash'ta uygulama bölümü 3 MiB'a büyütülecek; model dışı firmware
+# için ~0,5 MB ayrılır. Firmware ölçülünce bölüm sınırı aşılmadığı doğrulanacak.
+uygulama_bolumu_bayt = 3145728
+flash_max_model_bayt = 2500000
+
+[sessiz_eleme]
+# DURUM: karar verildi (2026-12-08, K-12). Yalnızca eğitim parçalarına
+# uygulanır; testte parça atılmaz. Yalnızca dijital sessizlik elenir: bir
+# parçanın tüm örnekleri esik_lsb'nin altındaysa (int16'ya yuvarlansa tamamen
+# 0). 18 000 parçanın 1361'i; sınıf başına kalan eğitim parçası 197–360.
+# Gerekçe: bu parçalar kısa olayların 5 s'ye sıfırla tamamlanmasından gelir;
+# kartın mikrofon zinciri sessiz odada bile RMS 5–10 LSB (−76…−70 dBFS)
+# ürettiği için sahada karşılıkları yoktur. Veriden ayarlanan eşik gerekmez.
+# Kaynak: Piczak (2015, MLSP) ESC-50'de sessiz parçaları eğitimden çıkarmıştır.
+etkin = true
+yontem = "dijital_sessizlik"
+esik_lsb = 0.5
+
+[veri_artirma]
+# DURUM: karar verildi (2026-12-08, K-7). Yalnızca eğitim parçalarına, her
+# adaya aynı biçimde. Ses düzeyi: küçük düzey farklarına dayanıklılık. Not:
+# kartın 30 cm'deki konuşma düzeyi (~−54 dBFS) ESC-50 parçalarının ortancasının
+# (−26 dBFS) ~28 dB altında; bu fark ±6 dB ile kapanmaz ve Makale 1'de
+# sınırlılık olarak raporlanır (karar A, 2026-12-08), çözümü Makale 2'dedir.
+# Zaman kaydırma: pencere hizasına dayanıklılık. Gürültü ekleme Makale 2'nin kapsamı.
+# Kaynak: Salamon ve Bello (2017) veri artırmanın ESC'de CNN başarımını artırdığını gösterir.
+ses_duzeyi_db = 6.0            # ±6 dB, düzgün dağılımlı
+zaman_kaydirma_ms = 100        # ±100 ms
+
+[secim]
+# DURUM: karar verildi (2026-12-08, K-9). Karta gidecek son model: 5 dış turda
+# en sık seçilen aday; eşitlikte medyan uçtan uca gecikmesi düşük olan.
+son_model_kurali = "en_sik_secilen"
+esitlik_kurali = "dusuk_gecikme"
+
+# DURUM: karar verildi (2026-12-13, K-8), egitim sonuclarina bakmadan once.
+# Egitim maliyeti: ref. aday (logmel_b40_h20_d4_w64) tek egitimi 396 s (CPU, 22 cekirdek).
+# Tam izgara tek tohum: 84 aday x 20 egitim ~ 125-146 saat; bu yuzden iki asamali eleme.
+# Her DIS TURDA, o turun kendi egitim fold'larinda (test fold'u hic yuklenmez):
+#   Asama 1: butcedeki (arena/gecikme/ozellik suresi) tum adaylar 1 ic turla, tek tohumla egitilir.
+#   Asama 2: dis tur basina dogrulama Macro-F1'e gore en iyi `asama2_aday` aday kalan
+#            3 ic turla tamamlanir; o dis turun secilen modeli bunlar arasindan ic-tur
+#            ortalamasina gore secilir.
+# Sizinti onlemi: eleme dis turdan bagimsiz tekrarlanir; baska turun test fold'u eleme
+# verisine girmez (ornegin dis tur 2'de fold 2 yalniz test).
+# Son modeller: her dis turun secilen modeli 3 tohumla yeniden egitilir (ort +- std).
+# Tohum degisimi bit duzeyinde tekrarlanabilirlik gerektirmez (cok parcacikli CPU
+# egitimi belirlenimci degil; dogrulama: deney/egitim_deneme/*_tek_*.json).
+# Sinirlilik: ic tur 1 secimi tek bir dogrulama fold'una dayanir; asama 1 siralamasi
+# gurultulu olabilir, bu yuzden Asama 2 icin 10 aday tutulur (sadece 1 degil).
+# Makalede acikca yazilir: Asama 1'de elenen aday "tam degerlendirmede" iyi olabilir.
+egitim_asama1_ic_tur = 1
+egitim_asama2_aday = 10
+egitim_tohum_sayisi_son = 3
+egitim_tohum_sayisi_eleme = 1
+
+# DURUM: uygulandı (2026-12-14, K-9). Eğitim bitti: logmel_b32_h20_d2_w128 (dış 3, 4) ve
+# logmel_b40_h20_d4_w64 (dış 2, 5) ikişer kez seçildi (eşit). Kayıtlı eşitlik kuralı
+# (dusuk_gecikme, 2026-12-08) uygulandı; ön eleme medyanlarıyla uçtan uca (öznitelik + çıkarım):
+# b40_h20_d4_w64 18,8 + 67,5 = 86,3 ms; b32_h20_d2_w128 18,1 + 94,7 = 112,8 ms.
+son_model = "logmel_b40_h20_d4_w64"
+# DURUM: karar verildi (2026-12-14). Son model 5 fold'un tamamıyla, 3 tohumla, doğrulamasız
+# eğitilir. Epoch: aşama 3 ile aynı kural, round(medyan(en_iyi_epoch)); bu adayın aşama 2'de
+# bulunduğu 4 dış turdaki (1, 2, 4, 5) 16 iç tur değerinin medyanı 14,5 -> round = 14.
+son_model_epoch = 14
+# v2 (tarif v2, 2026-12-16; deney/egitim_v2/secim_dis*.json): K-9 aynı kuralla uygulandı.
+# logmel_b32_h20_d4_w128 dış 1, 4, 5'te seçildi (3/5), logmel_b32_h20_d2_w128 dış 2, 3'te (2/5);
+# eşitlik yok. Epoch: aynı kural; aday 5 dış turun hepsinde aşama 2'deydi, 20 iç tur değeri:
+# E medyan 10,0 -> 10 (1e-3), F medyan 2,0 -> 2 (ev2_secilen_lr). Eğitim: egitim_calistir.py --son-model
+# (5 fold, doğrulamasız, 3 tohum; modeller deney/egitim_v2/modeller_son/). Yukarıdaki son_model/
+# son_model_epoch v1 kaydıdır.
+son_model_v2 = "logmel_b32_h20_d4_w128"
+son_model_epoch_v2 = 10
+son_model_epoch2_v2 = 2
+
+# DURUM: karar verildi (2026-12-14). Referans sistemler (makale 3.8), önerilen yöntemle aynı
+# protokol (5 dış tur, aşama 1-2-3, 3 tohum, aynı fold'lar ve ölçüm):
+# (a) Bütçe farkındalıksız seçim: ön elemede bütçe dışı kalan 12 aday da (hepsi arena >
+#     140 000 B -> PSRAM, uçtan uca 900-7100 ms) eğitilir; 96 adayın tümü içinden yalnız
+#     doğrulama F1'ine göre seçim yapılır ve seçilen model sonra karta sığdırılmaya çalışılır.
+# (b) Sabit öznitelikli standart kompakt CNN: mfcc_b40_h20_d4_w64 (Hello Edge DS-CNN-S
+#     karşılığı: MFCC, 49 kare, 4 DS katmanı, 64 kanal; bütçe içinde, uçtan uca 46 ms).
+#     Seçim yapılmaz; her dış turda iç turlarla epoch bulunur, sonra 3 tohumla son eğitim.
+referans_a = "butce_disi_dahil_96_aday"
+referans_b = "mfcc_b40_h20_d4_w64"
+
+[egitim_tarifi]
+# DURUM: karar verildi (2026-12-14, oturum-notu-2026-12-14.md "açık yöntem kararı", seçenek 2).
+# Aşağıdaki her şey, doğrulama deneyi KOŞULMADAN ve yeni tarifle hiçbir sonuç görülmeden yazıldı.
+#
+# Gerekçe: QAT kontrol deneyinde (dış 4, 3 tohum) nicemlemesiz 5 epoch'luk 1e-4 ince ayar
+# test Macro-F1'ini parça +6, klip +11 puan artırdı. Ana tarifte (v1) öğrenme hızı 1e-3'te sabit,
+# azaltma yok. Bu gözlem TEST fold'unda yapıldığı için tarifin kendisi test sonucuna bakılarak
+# seçilmiş olmasın diye: (i) tarifin ŞEKLİ (iki evreli, ikinci evre düşük hız) ve aday öğrenme
+# hızları aşağıda sabitlendi; (ii) hangi hızın ve hangi epoch sayısının kullanılacağı YALNIZCA
+# iç doğrulama fold'larından belirlenir; (iii) kabul/ret ölçütü önceden yazıldı. Makalede test
+# fold'undaki ilk gözlem ve bu sıra şeffaf anlatılır.
+#
+# --- Tarif v2 (iki evreli) ---
+# Evre 1 = v1 ile aynı: Adam 1e-3, veri artırma, doğrulama kaybıyla erken durdurma (sabır 10,
+#          en iyi ağırlıklar geri yüklenir); en_iyi_epoch = E.
+# Evre 2 = Evre 1'in (geri yüklenmiş) ağırlıklarından devam: Adam, düşük sabit hız, aynı veri
+#          artırma, doğrulama kaybıyla erken durdurma (sabır 3, en çok 15 epoch, en iyi ağırlıklar
+#          geri yüklenir); en iyi epoch = F (F >= 1; Evre 2 hiç iyileşme getirmezse F = 0 ve Evre 1 modeli kalır).
+#          Optimizer durumu sıfırlanır (yeni Adam).
+# Aşama 1-2 (iç turlar): iki evre de doğrulama ile. Aşama 3 ve son model (doğrulamasız):
+#          E epoch 1e-3 + F epoch seçilen Evre 2 hızı, E = round(medyan E), F = round(medyan F) (v1'deki kural).
+#          Aşama 1 elemesi ve aşama 2 seçimi Evre 2 SONRASI doğrulama F1'ine göre yapılır.
+# Maliyet tahmini: iş başına v1'e göre en çok ~+30% süre (Evre 2 en çok 15 epoch).
+ev2_aday_lr = [3e-4, 1e-4, 3e-5]   # önceden sabit; seçilen hız tüm turlar ve adaylar için TEK değer
+ev2_sabir = 3
+ev2_max_epoch = 15
+ev2_lr_varsayilan = 1e-4   # doğrulama deneyinde eşitlikte (fark < 0,5 puan) tercih edilen
+
+# --- Doğrulama deneyi (kabul ölçütü) ---
+# Veri: yalnızca iç doğrulama fold'u; TEST fold'u hiç yüklenmez (egitim_calistir.py aşama 1 gibi).
+# Kapsam: 3 aday x 5 dış tur x 2 tohum = 30 iş, iç tur 1:
+#   logmel_b40_h20_d4_w64 (son model), logmel_b32_h20_d2_w128 (eşit seçilen), mfcc_b40_h20_d4_w64 (referans b).
+# Her işte aynı koşuda Evre 1 sonrası (v1 eşdeğeri) ve her aday hız için Evre 2 sonrası doğrulama
+# parça Macro-F1'i kaydedilir; karşılaştırma eşlenik (aynı iş, aynı tohum, aynı artırma).
+# Evre 1 sonrası değer = v1 doğrulama F1'i. Evre 2, v1'in "ek eğitimi" karıştırıcısını da içerir:
+# v1'de 1e-3'te erken durdurma zaten en iyi epoch'u aldığından fazladan epoch 1e-3'te kazanç
+# vermez; bu fark öğrenme hızı azaltmanın etkisi sayılır (sınırlılık: aynı doğrulama fold'u hem
+# erken durdurmada hem seçimde kullanılır, doğrulama F1'i hafif iyimser olabilir; v1 ve v2 için aynı).
+ev2_dogrulama_aday = ["logmel_b40_h20_d4_w64", "logmel_b32_h20_d2_w128", "mfcc_b40_h20_d4_w64"]
+ev2_dogrulama_tohum = [0, 1]
+ev2_dogrulama_ic_tur = 1
+# Hız seçimi: 30 işte ortalama doğrulama F1'i en yüksek olan hız; fark < 0,5 puan ise 1e-4.
+# KABUL ölçütü (seçilen hızla, hepsi sağlanmalı):
+#   (1) ortalama eşlenik kazanç >= +1,0 puan (parça Macro-F1, doğrulama),
+#   (2) 30 çiftin en az 24'ünde kazanç > 0,
+#   (3) hiçbir dış turda ortalama kazanç < 0.
+# Ret edilirse: v1 aynen kalır (seçenek 1), QAT kontrol bulgusu sınırlılık olarak yazılır, ek eğitim yok.
+ev2_kabul_min_kazanc_puan = 1.0
+ev2_kabul_min_pozitif_cift = 24
+ev2_kabul_toplam_cift = 30
+
+# --- Kabul edilirse yeniden koşulacaklar (hepsi tarifle v2, aynı ızgara/fold/tohum) ---
+# Aşama 1 (84) + aşama 2 (30) + aşama 3 (3 tohum x 5 tur) + son model + referans (a), (b) + PTQ + QAT.
+# v1 sonuçları SİLİNMEZ; deney/egitim/ ve deney/ptq|qat/ altında olduğu gibi kalır ve makalede
+# "tarif duyarlılığı" analizi olarak (v1 ve v2 yan yana) raporlanır. Yeni v2 çıktıları ayrı
+# dizin/ek ("v2") ile yazılır, v1 dosyalarının üstüne yazılmaz.
+# QAT: ölçüt ([nicemleme]) v2 PTQ sonuçlarına aynen uygulanır; v2'de QAT'ın nicemlemesiz kontrolü
+# (Evre 2 ile aynı) zaten tarifin parçası olduğundan QAT ince ayarı, v2 modelinden başlayıp
+# aynı hız ve epoch ile koşulur ve kontrolü yine nicemlemesiz v2 modeliyle karşılaştırılır.
+# --- Doğrulama deneyi SONUCU (2026-12-15): KABUL ---
+# 30/30 iş bitti (egitim/tarif_dogrulama.py --rapor; sonuçlar deney/tarif_dogrulama/). Yalnız doğrulama
+# fold'u kullanıldı. Evre 1 (v1) doğrulama parça F1 ort. 40,69. Hız başına ort. F1 / kazanç:
+#   3e-4: 43,17 / +2,48   1e-4: 43,78 / +3,09   3e-5: 43,77 / +3,08   (hepsinde 30/30 çiftte kazanç > 0)
+# Seçilen hız 1e-4 (en iyi; varsayılandan fark 0). Dış tur başına ort. kazanç +2,59..+3,88 (hiçbiri < 0).
+# Aday başına: logmel_b32_h20_d2_w128 +3,58, logmel_b40_h20_d4_w64 +3,08, mfcc_b40_h20_d4_w64 +2,62.
+# Ölçüt (1) +3,09 >= 1,0; (2) 30/30 >= 24; (3) en düşük dış tur +2,59 >= 0: üçü de sağlandı.
+ev2_secilen_lr = 1e-4
+tarif_surumu = "v2"
+
+[nicemleme]
+# DURUM: karar verildi (2026-12-14), PTQ ölçümünden SONRA (makalede böyle yazılır).
+# PTQ: tam INT8 (ağırlık, aktivasyon, giriş, çıkış), kalibrasyon yalnız eğitim fold'larından,
+# sessiz olmayan 500 parça, tohum 0, veri artırmasız (egitim/ptq.py; deney/ptq/).
+# QAT ölçütü: dış tur ortalamasında (3 tohum) INT8/FP32 Macro-F1 oranı, parça VE klip düzeyinde,
+# %99'un altındaysa o dış tur için QAT. Kaynak: MLPerf Inference %99 katmanı; Wu vd. 2020
+# (arXiv:2004.09602) "FP32'nin %1 içinde". Göreli ölçüt seçildi: rehberdeki "2 mutlak puan"
+# bizim F1 düzeyimizde (~0,49) ~%4 göreli kayıp demek ve literatürden gevşek. %98 (MLPerf Mobile)
+# yerine sıkı olan seçildi, çünkü eşik sonuçlar görüldükten sonra yazıldı.
+# Sonuç: dış 4 klip F1 oranı %98,6 < %99 -> yalnız dış tur 4 için QAT (3 tohum); diğerleri PTQ.
+ptq_kalibrasyon_parca = 500
+ptq_kalibrasyon_tohum = 0
+qat_esik_oran = 0.99
+qat_esik_duzey = "dis_tur_ortalamasi"
+qat_dis_turlar = [4]
+# v2 (tarif v2, 2026-12-16; deney/ptq_v2/ptq_ozet.json): aynı ölçüt, hiçbir dış tur %99'un altında değil.
+# En düşük oran dış 4 klip 0,7445/0,7487 = 0,994; parça en düşük dış 4 0,6129/0,6163 = 0,994.
+# Sonuç: v2'de QAT GEREKMİYOR, tüm dış turlar PTQ. Dış 4 v2 QAT yalnız ek analiz olarak koşulur
+# (deney/qat_v2/), son model seçimini/ana sonucu değiştirmez. qat_dis_turlar (yukarıda) v1 kaydıdır.
+qat_dis_turlar_v2 = []
+
+[kart]
+adc_girisi = "LINE2"           # Ölçüldü: mikrofonlar LINE2'de.
+# DURUM: karar verildi (2026-12-08, K-5). (L+R)/2. Sessiz oda ölçümü: kanal
+# gürültüsü 2 kHz altında güçlü korelasyonlu (0,92–0,95; ortak oda sesi),
+# 2 kHz üstünde zayıf (0,15; kapsül/ADC iç gürültüsü). Ortalama, toplamda
+# 0,4 dB, 2 kHz üstünde 2,4 dB gürültü azaltır. Bilgi kaybı yok, maliyet ihmal
+# edilebilir; bir kapsül kapanırsa da sinyal sürer. ESC-50 zaten mono.
+mono_yontemi = "ortalama"      # "ortalama" = (L+R)/2, "sol", "sag"
+# DURUM: karar verildi (2026-12-08, K-4). 24 dB = ES8388 PGA'nın en yüksek
+# değeri ve Espressif sürücüsünün (esp_codec_dev) açılış varsayılanı. ESPHome
+# belgeleri ESP32-A1S'de düşük kazancın konuşma için fazla sessiz kaldığını
+# belirtir. Yakın/yüksek seslerde kırpılma görüldü; kırpılma oranı ölçümlerde
+# raporlanacak. ALC'nin kapalı olduğu kartta yazmaç okunarak doğrulanmalı.
+mikrofon_kazanc_db = 24
+# DURUM: karar verildi (2026-12-08, K-3). 240 MHz, hesap ağırlıklı işte
+# 160 MHz'e göre 1,50 kat hızlı (firmware/README.md, Experiment 3).
+cpu_mhz = 240
+# DURUM: karar verildi (2026-12-08, K-1), Test 2'den sonra güncellendi.
+# Kural: arena dahili RAM'e sığıyorsa (bkz. [butce] arena_dahili_esik_bayt)
+# dahili RAM'de, sığmıyorsa PSRAM'de. Gerekçe: Test 2'de aynı model arena
+# PSRAM'deyken 216,8 ms, dahili RAM'deyken 20,1 ms (10,8 kat). PSRAM, arenası
+# dahili RAM'e sığmayan büyük modelleri mümkün kılar. Ses halka tamponu sıralı
+# erişildiği için PSRAM'de tutulabilir.
+bellek_yeri = "once_dahili"

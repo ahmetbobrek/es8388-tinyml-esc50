@@ -1,0 +1,11 @@
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# Large candidates run one Invoke() for several seconds on core 0 without yielding;
+# the idle-task watchdog (5 s) would print errors into the timing log.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n

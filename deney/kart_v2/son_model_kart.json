@@ -1,0 +1,215 @@
+{
+ "hatalar": [],
+ "uyari_satiri": 0,
+ "esdegerlik": {
+  "pencere": 16,
+  "karar_uyumu": 16,
+  "giris_farkli_eleman_en_cok": 0,
+  "giris_en_buyuk_fark": 0,
+  "cikis_en_buyuk_fark": 8,
+  "satirlar": [
+   [
+    0,
+    12,
+    12,
+    12,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    22,
+    22,
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    18,
+    18,
+    18,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    21,
+    21,
+    0,
+    0,
+    2
+   ],
+   [
+    4,
+    36,
+    36,
+    36,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    47,
+    47,
+    47,
+    0,
+    0,
+    1
+   ],
+   [
+    6,
+    35,
+    35,
+    35,
+    0,
+    0,
+    1
+   ],
+   [
+    7,
+    41,
+    41,
+    41,
+    0,
+    0,
+    1
+   ],
+   [
+    8,
+    29,
+    21,
+    21,
+    0,
+    0,
+    1
+   ],
+   [
+    9,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    10,
+    48,
+    48,
+    48,
+    0,
+    0,
+    8
+   ],
+   [
+    11,
+    10,
+    10,
+    10,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    23,
+    23,
+    23,
+    0,
+    0,
+    1
+   ],
+   [
+    13,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    14,
+    7,
+    7,
+    7,
+    0,
+    0,
+    1
+   ],
+   [
+    15,
+    44,
+    44,
+    44,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "sure_us": {
+  "oznitelik": {
+   "runs": 1000,
+   "median_us": 19029,
+   "p95_us": 19044,
+   "min_us": 19020,
+   "max_us": 19044
+  },
+  "invoke": {
+   "runs": 1000,
+   "median_us": 177571,
+   "p95_us": 177575,
+   "min_us": 177549,
+   "max_us": 177575
+  },
+  "toplam": {
+   "runs": 1000,
+   "median_us": 196600,
+   "p95_us": 196619,
+   "min_us": 196579,
+   "max_us": 196619
+  }
+ },
+ "bellek": {
+  "arena_used": 130312,
+  "arena_alloc": 131340,
+  "buffers": 37124,
+  "internal_free_after_alloc": 112791,
+  "internal_used_by_pipeline": 172500,
+  "stack_high_water_bytes": 6176,
+  "stack_size": 8192,
+  "internal_min_free_ever": 112791
+ },
+ "bilgi": {
+  "model": "son_logmel_b32_h20_d4_w128_t0.int8",
+  "model_bytes": "121392",
+  "cpu_mhz_config": "240",
+  "cpu_mhz_measured": "239.99",
+  "optimization": "O2_perf",
+  "internal_free_start": "285291",
+  "internal_largest_start": "155648",
+  "input": "1568,0.0215128735,-25",
+  "output": "50,0.00390625,-128",
+  "eq_agree": "16,16"
+ },
+ "gercek_zaman_faktoru": 5.09,
+ "karar_araligi_payi": 2.54,
+ "derleme": {
+  "uygulama_bin_bayt": 965152,
+  "uygulama_bolumu_bayt": 3145728,
+  "flash_kod": 157127,
+  "flash_veri": 738316,
+  "dram_statik": 25472,
+  "iram": 59379,
+  "toplam_imaj": 965030,
+  "tarih": "2026-12-17T09:08:29"
+ },
+ "tarih": "20261217_091329"
+}

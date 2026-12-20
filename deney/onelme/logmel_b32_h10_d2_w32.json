@@ -1,0 +1,14 @@
+{
+  "aday": "logmel_b32_h10_d2_w32",
+  "giris_sekli": [
+    98,
+    32
+  ],
+  "derinlik": 2,
+  "genislik": 32,
+  "keras_parametre": 5202,
+  "dagitim_parametre": 4722,
+  "tflite_bayt": 14040,
+  "tohum": 0,
+  "tensorflow": "2.22.0"
+}

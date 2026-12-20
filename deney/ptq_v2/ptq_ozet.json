@@ -1,0 +1,120 @@
+{
+ "model_sayisi": 15,
+ "dis_tur": {
+  "1": {
+   "fp32_f1_parca": 0.549,
+   "int8_f1_parca": 0.5498,
+   "fark_f1_parca": 0.0008,
+   "fp32_f1_klip": 0.7035,
+   "int8_f1_klip": 0.703,
+   "fark_f1_klip": -0.0004,
+   "fp32_basari_klip": 0.7167,
+   "int8_basari_klip": 0.7158,
+   "karar_uyumu_parca": 0.9706,
+   "karar_uyumu_klip": 0.9817,
+   "aday": "logmel_b32_h20_d4_w128",
+   "model": 3
+  },
+  "2": {
+   "fp32_f1_parca": 0.5404,
+   "int8_f1_parca": 0.5387,
+   "fark_f1_parca": -0.0016,
+   "fp32_f1_klip": 0.6808,
+   "int8_f1_klip": 0.6812,
+   "fark_f1_klip": 0.0004,
+   "fp32_basari_klip": 0.6925,
+   "int8_basari_klip": 0.6925,
+   "karar_uyumu_parca": 0.9639,
+   "karar_uyumu_klip": 0.9758,
+   "aday": "logmel_b32_h20_d2_w128",
+   "model": 3
+  },
+  "3": {
+   "fp32_f1_parca": 0.5411,
+   "int8_f1_parca": 0.5404,
+   "fark_f1_parca": -0.0006,
+   "fp32_f1_klip": 0.673,
+   "int8_f1_klip": 0.6714,
+   "fark_f1_klip": -0.0016,
+   "fp32_basari_klip": 0.6817,
+   "int8_basari_klip": 0.6783,
+   "karar_uyumu_parca": 0.9658,
+   "karar_uyumu_klip": 0.9775,
+   "aday": "logmel_b32_h20_d2_w128",
+   "model": 3
+  },
+  "4": {
+   "fp32_f1_parca": 0.6163,
+   "int8_f1_parca": 0.6129,
+   "fark_f1_parca": -0.0034,
+   "fp32_f1_klip": 0.7487,
+   "int8_f1_klip": 0.7445,
+   "fark_f1_klip": -0.0042,
+   "fp32_basari_klip": 0.755,
+   "int8_basari_klip": 0.7508,
+   "karar_uyumu_parca": 0.9712,
+   "karar_uyumu_klip": 0.9825,
+   "aday": "logmel_b32_h20_d4_w128",
+   "model": 3
+  },
+  "5": {
+   "fp32_f1_parca": 0.5419,
+   "int8_f1_parca": 0.5426,
+   "fark_f1_parca": 0.0008,
+   "fp32_f1_klip": 0.6825,
+   "int8_f1_klip": 0.6862,
+   "fark_f1_klip": 0.0037,
+   "fp32_basari_klip": 0.6908,
+   "int8_basari_klip": 0.6967,
+   "karar_uyumu_parca": 0.974,
+   "karar_uyumu_klip": 0.9733,
+   "aday": "logmel_b32_h20_d4_w128",
+   "model": 3
+  }
+ },
+ "genel_dis_turlar_arasi": {
+  "fp32_f1_parca": {
+   "ort": 0.5577,
+   "std": 0.0329
+  },
+  "int8_f1_parca": {
+   "ort": 0.5569,
+   "std": 0.0316
+  },
+  "fark_f1_parca": {
+   "ort": -0.0008,
+   "std": 0.0018
+  },
+  "fp32_f1_klip": {
+   "ort": 0.6977,
+   "std": 0.0307
+  },
+  "int8_f1_klip": {
+   "ort": 0.6973,
+   "std": 0.0288
+  },
+  "fark_f1_klip": {
+   "ort": -0.0004,
+   "std": 0.0029
+  },
+  "fp32_basari_klip": {
+   "ort": 0.7073,
+   "std": 0.0296
+  },
+  "int8_basari_klip": {
+   "ort": 0.7068,
+   "std": 0.028
+  },
+  "karar_uyumu_parca": {
+   "ort": 0.9691,
+   "std": 0.0041
+  },
+  "karar_uyumu_klip": {
+   "ort": 0.9782,
+   "std": 0.0039
+  },
+  "en_kotu_fark_f1_parca": -0.0044,
+  "en_kotu_fark_f1_klip": -0.0126
+ },
+ "not": "std: dış turlar arası (ddof=1), her tur önce 3 tohumla ortalanır."
+}

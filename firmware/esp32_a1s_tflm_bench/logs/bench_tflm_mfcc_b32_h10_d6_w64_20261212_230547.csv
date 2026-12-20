@@ -1,0 +1,16 @@
+INFO,model,mfcc_b32_h10_d6_w64
+INFO,model_bytes,62616
+INFO,cpu_mhz_config,240
+INFO,cpu_mhz_measured,239.98
+INFO,optimization,O2_perf
+INFO,internal_free,302107
+INFO,internal_largest,172032
+INFO,psram_largest,4128768
+CSV_HEADER,round,test,location,arena_bytes,runs,median,p95,min,max
+BENCH,1,invoke_us,psram,70012,50,774748,774752,774740,774753
+INFO,output_shape,1,50
+BENCH,1,invoke_us,internal,70008,50,72088,72088,71973,72089
+INFO,output_shape,1,50
+INFO,internal_free,301931
+INFO,internal_largest,172032
+INFO,psram_largest,4128768

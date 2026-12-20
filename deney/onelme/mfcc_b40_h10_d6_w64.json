@@ -1,0 +1,14 @@
+{
+  "aday": "mfcc_b40_h10_d6_w64",
+  "giris_sekli": [
+    98,
+    13
+  ],
+  "derinlik": 6,
+  "genislik": 64,
+  "keras_parametre": 35186,
+  "dagitim_parametre": 32690,
+  "tflite_bayt": 62616,
+  "tohum": 0,
+  "tensorflow": "2.22.0"
+}

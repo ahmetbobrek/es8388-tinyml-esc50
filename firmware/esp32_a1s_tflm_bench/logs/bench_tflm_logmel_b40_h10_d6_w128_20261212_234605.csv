@@ -1,0 +1,15 @@
+INFO,model,logmel_b40_h10_d6_w128
+INFO,model_bytes,163872
+INFO,cpu_mhz_config,240
+INFO,cpu_mhz_measured,239.98
+INFO,optimization,O2_perf
+INFO,internal_free,302107
+INFO,internal_largest,172032
+INFO,psram_largest,4128768
+CSV_HEADER,round,test,location,arena_bytes,runs,median,p95,min,max
+BENCH,1,invoke_us,psram,283532,5,7084241,7084270,7084241,7084529
+INFO,output_shape,1,50
+ERROR,arena_alloc,internal,284556
+INFO,internal_free,301931
+INFO,internal_largest,172032
+INFO,psram_largest,4128768
