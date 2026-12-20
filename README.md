@@ -42,4 +42,4 @@ Code and results: MIT (see `LICENSE`).
 
 ## Citation
 
-Please cite the article and the archived release (DOI to be added).
+Please cite the article and the archived release: https://doi.org/10.5281/zenodo.25442720 (v1.0.0). The DOI for all versions is https://doi.org/10.5281/zenodo.25442719.
